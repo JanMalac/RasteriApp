@@ -49,3 +49,11 @@ function toGrid(a, b) {
 		j: Math.floor(b / WHb)
 	};
 }
+
+//Převod indexů buňky na souřadnice jejího středu
+function toCanvas(i, j) {
+	return {
+		x: (j + 0.5) * WHb,
+		y: (i + 0.5) * WHb
+	};
+}

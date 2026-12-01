@@ -6,10 +6,13 @@ function loadApp() {
 	const app = window.location.hash;
 	const title = document.getElementById("app-title");
 
+	layer.destroyChildren();
+
 	//Změna nadpisů
 	switch (app) {
 		case "#usecka":
 			title.textContent = "Rasterizace úsečky";
+			initLineApp();
 			break;
 
 		case "#kruznice":
