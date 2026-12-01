@@ -10,16 +10,47 @@ const layer = new Konva.Layer();
 stage.add(layer);
 
 //Vytvoření pohyblivého bodu
-function createPoint(x, y, color = "red") {
+function createPoint(x, y, color = "red", label = "") {
 	const point = new Konva.Circle({
 		x: x,
 		y: y,
-		radius: 6,
+		radius: 5,
 		fill: color,
 		draggable: true
 	});
 
 	layer.add(point);
 
+	//Popis bodu
+	const text = new Konva.Text({
+		x: x + 10,
+		y: y - 20,
+		text: label,
+		fontSize: 20,
+		fill: color,
+		listening: false
+	});
+
+	layer.add(text);
+
+	//Aktualizace polohy textu při pohybu bodu
+	point.on("dragmove", function () {
+		let tx = point.x() + 10;
+		let ty = point.y() - 20;
+
+		//Kontroly okrajů plátna
+		if (tx + text.width() > stage.width()) {
+			tx = point.x() - text.width() - 10;
+		}
+		if (ty < 0) {
+			ty = point.y() + 10;
+		}
+
+		//Nastavení nové polohy označení
+		text.position({
+			x: tx,
+			y: ty
+		});
+	});
 	return point;
 }

@@ -1,7 +1,7 @@
 function initLineApp() {
 	//Inicializace koncových bodů
-	const A = createPoint(100, 700);
-	const B = createPoint(700, 100);
+	const A = createPoint(100, 700, "blue", "A");
+	const B = createPoint(700, 100, "blue", "B");
 
 	//Propojení bodů úsečkou
 	const line = new Konva.Line({
