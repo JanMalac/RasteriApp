@@ -42,6 +42,15 @@ function drawCell(i, j) {
 	ctx.restore();
 }
 
+//Vybarvení vypočítaných buněk
+function drawCells(cells) {
+	drawGrid();
+
+	for (const cell of cells) {
+		drawCell(cell.i, cell.j);
+	}
+}
+
 //Převod souřadnic canvasu na celočíselné indexy rastru
 function toGrid(a, b) {
 	return {
