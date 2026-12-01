@@ -1,10 +1,10 @@
+const slider = document.getElementById("slider");
+const sliderLabel = document.getElementById("slider-label");
+const sliderValue = document.getElementById("slider-value");
+
 function loadApp() {
 	const app = window.location.hash;
 	const title = document.getElementById("app-title");
-
-	const slider = document.getElementById("slider");
-	const sliderLabel = document.getElementById("slider-label");
-	const sliderValue = document.getElementById("slider-value");
 
 	//Změna nadpisů
 	switch (app) {
