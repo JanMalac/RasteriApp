@@ -3,6 +3,7 @@ function loadApp() {
 
 	const title = document.getElementById("app-title");
 
+	//Změna nadpisů
 	switch (app) {
 		case "#usecka":
 			title.textContent = "Rasterizace úsečky";
@@ -25,6 +26,7 @@ function loadApp() {
 			break;
 	}
 
+	//Odstranění odkazu na aktuální aplikaci v navigaci
 	const links = document.querySelectorAll("nav a");
 
 	for (const link of links) {

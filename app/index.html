@@ -5,10 +5,12 @@
     <head>
         <meta charset="utf-8" />
         <title>aplikace</title>
+        <script src="../js/core/grid.js" defer></script>
         <script src="../js/main.js" defer></script>
     </head>
 
     <body>
+        <!--Navigace v aplikacích-->
         <nav>
             <a href="../index.html">Domovská stránky</a>
             <a href="#usecka">Úsečka</a>
@@ -18,6 +20,15 @@
         </nav>
 
         <h1 id="app-title"></h1>
+
+        <!--Inicializace canvasu-->
+        <canvas id="raster-canvas" width="800" height="800"></canvas>
+
+        <!--Posuvník-->
+        <div>
+            <label for="res">Rozlišení rastru:</label>
+            <input type="range" id="res" min="10" max="50" step="10" value="10">
+        </div>
     </body>
 
 </html>
