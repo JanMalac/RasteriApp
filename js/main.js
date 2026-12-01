@@ -1,7 +1,10 @@
 function loadApp() {
 	const app = window.location.hash;
-
 	const title = document.getElementById("app-title");
+
+	const slider = document.getElementById("slider");
+	const sliderLabel = document.getElementById("slider-label");
+	const sliderValue = document.getElementById("slider-value");
 
 	//Změna nadpisů
 	switch (app) {
@@ -32,7 +35,41 @@ function loadApp() {
 	for (const link of links) {
 		link.hidden = link.getAttribute("href") === app;
 	}
+
+	//Rozhodnutí o vykreslení nebo nevykreslení mřítky
+	if (app === "#bezier") {
+		sliderLabel.textContent = "Velikost kroku:";
+		slider.min = 0.1;
+		slider.max = 1;
+		slider.step = 0.05;
+		slider.value = 1;
+		//Hodnota posuvníku, jako text vedle
+		sliderValue.textContent = slider.value;
+
+		ctx.clearRect(0, 0, ocanvas.width, ocanvas.height);
+	} else {
+		sliderLabel.textContent = "Rozlišení rastru:";
+		slider.min = 10;
+		slider.max = 50;
+		slider.step = 10;
+		slider.value = 10;
+		//Hodnota posuvníku, jako text vedle
+		sliderValue.textContent = `${slider.value}×${slider.value}`;
+
+		setResolution(Number(slider.value));
+	}
 }
+
+slider.addEventListener("input", function () {
+	const app = window.location.hash;
+
+	if (app === "#bezier") {
+		sliderValue.textContent = slider.value;
+	} else {
+		sliderValue.textContent = `${slider.value}×${slider.value}`;
+		setResolution(Number(slider.value));
+	}
+});
 
 loadApp();
 

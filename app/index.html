@@ -7,6 +7,7 @@
         <title>aplikace</title>
         <script src="../js/core/grid.js" defer></script>
         <script src="../js/main.js" defer></script>
+        <link rel="stylesheet" href="../css/app.css">
     </head>
 
     <body>
@@ -22,12 +23,13 @@
         <h1 id="app-title"></h1>
 
         <!--Inicializace canvasu-->
-        <canvas id="raster-canvas" width="800" height="800"></canvas>
+        <canvas id="output-canvas" width="800" height="800"></canvas>
 
-        <!--Posuvník-->
+        <!--Inicializace posuvníku-->
         <div>
-            <label for="res">Rozlišení rastru:</label>
-            <input type="range" id="res" min="10" max="50" step="10" value="10">
+            <label id="slider-label" for="slider"></label>
+            <input type="range" id="slider">
+            <span id="slider-value"></span>
         </div>
     </body>
 
