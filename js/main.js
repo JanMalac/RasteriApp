@@ -60,6 +60,7 @@ function loadApp() {
 	}
 }
 
+//Reakce na změnu hodnoty posuvníku
 slider.addEventListener("input", function () {
 	const app = window.location.hash;
 

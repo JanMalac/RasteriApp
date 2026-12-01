@@ -1,8 +1,8 @@
 const ocanvas = document.getElementById("output-canvas");
 const ctx = ocanvas.getContext("2d");
 
-let res;
-let cellSize;
+let N;
+let WHb;
 
 //Funkce pro vykreslení mřížky (svislých a vodorovných čar) do canvasu
 function drawGrid() {
@@ -12,22 +12,40 @@ function drawGrid() {
 	ctx.beginPath();
 
 	//Index bude začínat na 1, protože obvod už je vykreslený
-	for (let i = 1; i < res; i++) {
+	for (let i = 1; i < N; i++) {
 		//Svislé čáry
-		ctx.moveTo(i * cellSize, 0);
-		ctx.lineTo(i * cellSize, ocanvas.height);
+		ctx.moveTo(i * WHb, 0);
+		ctx.lineTo(i * WHb, ocanvas.height);
 
 		//Vodorovné čáry
-		ctx.moveTo(0, i * cellSize);
-		ctx.lineTo(ocanvas.width, i * cellSize);
+		ctx.moveTo(0, i * WHb);
+		ctx.lineTo(ocanvas.width, i * WHb);
 	}
 	ctx.stroke();
 }
 
 //Nastavení rozlišení mřížky
 function setResolution(value) {
-	res = value;
-	cellSize = ocanvas.width / res;
+	N = value;
+	WHb = ocanvas.width / N;
 
 	drawGrid();
+}
+
+//Nastavení velikosti a vybarvování buňky
+function drawCell(i, j) {
+	ctx.save();
+
+	ctx.setTransform(WHb, 0, 0, WHb, 0, 0);
+	ctx.fillRect(i, j, 1, 1);
+
+	ctx.restore();
+}
+
+//Převod souřadnic canvasu na celočíselné indexy rastru
+function toGrid(a, b) {
+	return {
+		i: Math.floor(a / WHb),
+		j: Math.floor(b / WHb)
+	};
 }
