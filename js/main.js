@@ -36,7 +36,7 @@ function loadApp() {
 		link.hidden = link.getAttribute("href") === app;
 	}
 
-	//Rozhodnutí o vykreslení nebo nevykreslení mřítky
+	//Rozhodnutí o vykreslení nebo nevykreslení mřížky
 	if (app === "#bezier") {
 		sliderLabel.textContent = "Velikost kroku:";
 		slider.min = 0.1;

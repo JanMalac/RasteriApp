@@ -1,3 +1,23 @@
-﻿#output-canvas {
+﻿#canvas {
+	position: relative;
+	width: 800px;
+	height: 800px;
 	border: 1px solid black;
+}
+
+#input-canvas, #output-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 800px;
+	height: 800px;
+}
+
+/*z-index určuje pořadí pláten: 1 nad, 0 pod*/
+#input-canvas {
+	z-index: 1;
+}
+
+#output-canvas {
+	z-index: 0;
 }
