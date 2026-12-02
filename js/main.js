@@ -54,18 +54,13 @@ function loadApp() {
 	} else {
 		sliderLabel.textContent = "Rozlišení rastru:";
 		slider.min = 10;
-		slider.max = 50;
-		slider.step = 10;
+		slider.max = 90;
+		slider.step = 20;
 		slider.value = 10;
 		//Hodnota posuvníku, jako text vedle
 		sliderValue.textContent = `${slider.value}×${slider.value}`;
 
 		setResolution(Number(slider.value));
-
-		//Aktualizace rastru při změně rozlišení
-		if (updateApp !== null) {
-			updateApp();
-		}
 	}
 
 	if (app === "#usecka") {
@@ -82,6 +77,11 @@ slider.addEventListener("input", function () {
 	} else {
 		sliderValue.textContent = `${slider.value}×${slider.value}`;
 		setResolution(Number(slider.value));
+
+		//Aktualizace rastru při změně rozlišení
+		if (updateApp !== null) {
+			updateApp();
+		}
 	}
 });
 
