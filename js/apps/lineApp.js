@@ -17,9 +17,9 @@ function initLineApp() {
 
 	line.visible(showVector.checked);
 
-	showVecotr.onchange = function () {
+	showVector.onchange = function () {
 		line.visible(showVector.checked);
-	}
+	};
 
 	function updateLine() {
 		//Aktualizace vektorové úsečky

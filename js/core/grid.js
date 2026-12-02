@@ -1,5 +1,6 @@
 const ocanvas = document.getElementById("output-canvas");
 const ctx = ocanvas.getContext("2d");
+const showGrid = document.getElementById("show-grid");
 
 let N;
 let WHb;
@@ -8,6 +9,11 @@ let WHb;
 function drawGrid() {
 	//Při každém zavolání se resetuje grid
 	ctx.clearRect(0, 0, ocanvas.width, ocanvas.height);
+
+	//Kontrola viditelnosti mřížky
+	if (!showGrid.checked) {
+		return;
+	}
 
 	ctx.beginPath();
 

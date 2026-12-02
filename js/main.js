@@ -54,7 +54,7 @@ function loadApp() {
 	} else {
 		sliderLabel.textContent = "Rozlišení rastru:";
 		slider.min = 10;
-		slider.max = 90;
+		slider.max = 150;
 		slider.step = 20;
 		slider.value = 10;
 		//Hodnota posuvníku, jako text vedle
@@ -83,6 +83,19 @@ slider.addEventListener("input", function () {
 			updateApp();
 		}
 	}
+});
+
+//Reakce na změnu viditelnosti mřížky
+showGrid.addEventListener("change", function () {
+    if (window.location.hash === "#bezier") {
+        return;
+    }
+
+    if (updateApp !== null) {
+        updateApp();
+    } else {
+        drawGrid();
+    }
 });
 
 loadApp();
