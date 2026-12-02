@@ -16,7 +16,16 @@ function createPoint(x, y, color = "red", label = "") {
 		y: y,
 		radius: 5,
 		fill: color,
-		draggable: true
+		draggable: true,
+		//Omezení pohybu bodů na plátno
+		dragBoundFunc: function (pos) {
+			const r = this.radius();
+
+			return {
+				x: Math.max(r, Math.min(pos.x, stage.width() - r)),
+				y: Math.max(r, Math.min(pos.y, stage.height() - r))
+			};
+		}
 	});
 
 	layer.add(point);

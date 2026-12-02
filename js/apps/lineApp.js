@@ -13,6 +13,14 @@ function initLineApp() {
 	layer.add(line);
 	line.moveToBottom();
 
+	const showVector = document.getElementById("show-vector");
+
+	line.visible(showVector.checked);
+
+	showVecotr.onchange = function () {
+		line.visible(showVector.checked);
+	}
+
 	function updateLine() {
 		//Aktualizace vektorové úsečky
 		line.points([A.x(), A.y(), B.x(), B.y()]);
