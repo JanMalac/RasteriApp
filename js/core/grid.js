@@ -62,7 +62,7 @@ function toGrid(a, b) {
 //Převod indexů buňky na souřadnice jejího středu
 function toCanvas(i, j) {
 	return {
-		x: (j + 0.5) * WHb,
-		y: (i + 0.5) * WHb
+		x: (i + 0.5) * WHb,
+		y: (j + 0.5) * WHb
 	};
 }

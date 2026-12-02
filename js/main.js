@@ -1,18 +1,19 @@
 const slider = document.getElementById("slider");
 const sliderLabel = document.getElementById("slider-label");
 const sliderValue = document.getElementById("slider-value");
+let updateApp = null;
 
 function loadApp() {
 	const app = window.location.hash;
 	const title = document.getElementById("app-title");
 
 	layer.destroyChildren();
+	updateApp = null;
 
 	//Změna nadpisů
 	switch (app) {
 		case "#usecka":
 			title.textContent = "Rasterizace úsečky";
-			initLineApp();
 			break;
 
 		case "#kruznice":
@@ -60,6 +61,15 @@ function loadApp() {
 		sliderValue.textContent = `${slider.value}×${slider.value}`;
 
 		setResolution(Number(slider.value));
+
+		//Aktualizace rastru při změně rozlišení
+		if (updateApp !== null) {
+			updateApp();
+		}
+	}
+
+	if (app === "#usecka") {
+		updateApp = initLineApp();
 	}
 }
 
