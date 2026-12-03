@@ -1,19 +1,19 @@
 //Bresenhamův algoritmus pro rasterizaci úsečky
-function bresenhamLine(x0, y0, xn, yn) {
+function bresenhamLine(xp, yp, xk, yk) {
 	//Dynamické pole buněk
 	const cells = [];
 
-	//Absolutní hodnoty souřadnicových rozílů
-	const dx = Math.abs(xn - x0);
-	const dy = Math.abs(yn - y0);
+	//Absolutní hodnoty souřadnicových rozdílů
+	const dx = Math.abs(xk - xp);
+	const dy = Math.abs(yk - yp);
 
 	//Určení směru postupu po osách
-	const sx = Math.sign(xn - x0);
-	const sy = Math.sign(yn - y0);
+	const sx = Math.sign(xk - xp);
+	const sy = Math.sign(yk - yp);
 
-	//Inicializace aktuálních souřadnicových
-	let x = x0;
-	let y = y0;
+	//Inicializace aktuálních souřadnic
+	let x = xp;
+	let y = yp;
 
 	//Uložení počáteční buňky
 	cells.push({ i: x, j: y });
@@ -27,7 +27,7 @@ function bresenhamLine(x0, y0, xn, yn) {
 		let p = 2 * dy - dx;
 
 		//Postup od poč. ke konc. bodu
-		while (x !== xn) {
+		while (x !== xk) {
 			x += sx;
 
 			//Rozhodnutí o změně souřadnice y
@@ -47,7 +47,7 @@ function bresenhamLine(x0, y0, xn, yn) {
 
 		let p = 2 * dx - dy;
 
-		while (y !== yn) {
+		while (y !== yk) {
 			y += sy;
 
 			if (p > 0) {
