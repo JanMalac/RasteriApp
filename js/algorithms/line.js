@@ -41,7 +41,8 @@ function bresenhamLine(xp, yp, xk, yk) {
 			//Uložení vybrané buňky
 			cells.push({ i: x, j: y });
 		}
-	} else {	//Řídicí osa y
+	} 
+	else {	//Řídicí osa y
 		const k1 = 2 * dx;
 		const k2 = 2 * (dx - dy);
 

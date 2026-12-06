@@ -10,7 +10,7 @@ const layer = new Konva.Layer();
 stage.add(layer);
 
 //Vytvoření pohyblivého bodu
-function createPoint(x, y, color = "red", label = "") {
+function createPoint(x, y, color, label = "") {
 	const point = new Konva.Circle({
 		x: x,
 		y: y,
