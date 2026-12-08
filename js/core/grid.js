@@ -5,6 +5,14 @@ const showGrid = document.getElementById("show-grid");
 let N;
 let WHb;
 
+//Nastavení rozlišení mřížky
+function setResolution(value) {
+	N = value;
+	WHb = ocanvas.width / N;
+
+	drawGrid();
+}
+
 //Funkce pro vykreslení mřížky (svislých a vodorovných čar) do canvasu
 function drawGrid() {
 	//Při každém zavolání se resetuje grid
@@ -30,12 +38,12 @@ function drawGrid() {
 	ctx.stroke();
 }
 
-//Nastavení rozlišení mřížky
-function setResolution(value) {
-	N = value;
-	WHb = ocanvas.width / N;
-
-	drawGrid();
+//Převod souřadnic canvasu na celočíselné indexy rastru
+function toGrid(a, b) {
+	return {
+		i: Math.floor(a / WHb),
+		j: Math.floor(b / WHb)
+	};
 }
 
 //Nastavení velikosti a vybarvování buňky
@@ -55,20 +63,4 @@ function drawCells(cells) {
 	for (const cell of cells) {
 		drawCell(cell.i, cell.j);
 	}
-}
-
-//Převod souřadnic canvasu na celočíselné indexy rastru
-function toGrid(a, b) {
-	return {
-		i: Math.floor(a / WHb),
-		j: Math.floor(b / WHb)
-	};
-}
-
-//Převod indexů buňky na souřadnice jejího středu
-function toCanvas(i, j) {
-	return {
-		x: (i + 0.5) * WHb,
-		y: (j + 0.5) * WHb
-	};
 }

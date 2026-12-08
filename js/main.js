@@ -1,7 +1,8 @@
 const slider = document.getElementById("slider");
 const sliderLabel = document.getElementById("slider-label");
 const sliderValue = document.getElementById("slider-value");
-let updateApp = null;
+
+let updateApp = null; //odkaz na aktualizační funkci právě spuštěné aplikace
 
 function loadApp() {
 	const app = window.location.hash;
@@ -63,8 +64,11 @@ function loadApp() {
 		setResolution(Number(slider.value));
 	}
 
-	if (app === "#usecka") {
-		updateApp = initLineApp();
+	//Přiřazování odkazu na aktualizační funkci právě spuštěné aplikace do updateApp
+	switch (app) {
+		case "usecka":
+			updateApp = initLineApp(); //ukládá updateLine()
+			break;
 	}
 }
 
@@ -77,11 +81,10 @@ slider.addEventListener("input", function () {
 	} else {
 		sliderValue.textContent = `${slider.value}×${slider.value}`;
 		setResolution(Number(slider.value));
-
-		//Aktualizace rastru při změně rozlišení
-		if (updateApp !== null) {
-			updateApp();
-		}
+	}
+	//Aktualizace aplikace
+	if (updateApp !== null) {
+		updateApp();
 	}
 });
 
