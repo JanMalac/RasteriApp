@@ -1,6 +1,8 @@
 const slider = document.getElementById("slider");
 const sliderLabel = document.getElementById("slider-label");
 const sliderValue = document.getElementById("slider-value");
+const gridControl = document.getElementById("grid-control");
+const polygonControl = document.getElementById("polygon-control");
 
 let updateApp = null; //odkaz na aktualizační funkci právě spuštěné aplikace
 
@@ -63,6 +65,10 @@ function loadApp() {
 
 		setResolution(Number(slider.value));
 	}
+
+	//Rozhodnutí jestli tam bude checkbox na mřížku nebo polygon
+	gridControl.hidden = app === "#bezier";
+	polygonControl.hidden = app !== "#bezier";
 
 	//Přiřazování odkazu na aktualizační funkci právě spuštěné aplikace do updateApp
 	switch (app) {
