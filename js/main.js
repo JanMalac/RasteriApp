@@ -66,8 +66,8 @@ function loadApp() {
 
 	//Přiřazování odkazu na aktualizační funkci právě spuštěné aplikace do updateApp
 	switch (app) {
-		case "usecka":
-			updateApp = initLineApp(); //ukládá updateLine()
+		case "#usecka":
+			updateApp = initLineApp(); //ukládá odkaz na funkci updateLine()
 			break;
 	}
 }
